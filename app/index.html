@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Ledger — Household Budget</title>
+<meta name="description" content="Home Ledger: a household budget site that runs entirely from its own files. Track income and spending, set budgets that warn you, and see the trend.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#/">
+      <span class="brand-mark" aria-hidden="true">HL</span>
+      <span class="brand-text">Home Ledger<small>Household budget, kept together</small></span>
+    </a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="#/" data-nav="dashboard">Dashboard</a>
+      <a href="#/transactions" data-nav="transactions">Transactions</a>
+      <a href="#/budgets" data-nav="budgets">Budgets</a>
+      <a href="#/insights" data-nav="insights">Insights</a>
+    </nav>
+  </div>
+</header>
+
+<main id="page" class="page" tabindex="-1">
+  <p class="loading">Opening the ledger…</p>
+</main>
+
+<footer class="foot">
+  <p>Home Ledger keeps its figures in this browser's local storage — nothing leaves the device.
+  Export a backup from <a href="#/insights">Insights</a> whenever you like.</p>
+</footer>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
