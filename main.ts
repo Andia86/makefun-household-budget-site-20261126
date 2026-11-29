@@ -10,7 +10,7 @@
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-frontend.ts';
@@ -29,7 +29,20 @@ const DOSSIER_CAPS = {
 
 function copyTree(from: string, to: string): void {
   mkdirSync(to, { recursive: true });
-  cpSync(from, to, { recursive: true });
+  // Copy in deterministic (sorted-by-name) order and skip hidden dotfiles,
+  // so repeated hand-ins traverse the tree the same way every time.
+  const entries = readdirSync(from, { withFileTypes: true })
+    .filter((entry) => !entry.name.startsWith('.'))
+    .sort((a, b) => a.name.localeCompare(b.name));
+  for (const entry of entries) {
+    const src = join(from, entry.name);
+    const dst = join(to, entry.name);
+    if (entry.isDirectory()) {
+      copyTree(src, dst);
+    } else if (entry.isFile()) {
+      cpSync(src, dst);
+    }
+  }
 }
 
 mkdirSync(outputDir, { recursive: true });
